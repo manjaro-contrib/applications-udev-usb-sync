@@ -30,14 +30,6 @@ I dug into the intricacies of udev and found a method to only target USB storage
 
 * Documentation for https://wiki.archlinux.org/title/udev
 
-The rule has gotten a major overhaul and now consist of the rule, a config file and a script
-
-https://gitlab.manjaro.org/fhdk/udev-usb-sync/-/blob/master/99-usb-sync.rules
-
-https://gitlab.manjaro.org/fhdk/udev-usb-sync/-/blob/master/udev-usb-sync.conf
-
-https://gitlab.manjaro.org/fhdk/udev-usb-sync/-/blob/master/udev-usb-sync
-
 ## How it works
 The rule activates when udev detects 
 
@@ -45,7 +37,7 @@ The rule activates when udev detects
 * kernel event for disk devices **sd[a-z]**
 * only if the device environment **ID_USB_TYPE=='disk'**
 * run 
-  - **hdparm -W 0 /dev/%k** (disable write cache if supported)
+  - **hdparm -W 0 /dev/%k** (disable write cache if supported by the device)
   - **udev-usb-sync %k**
     - applies defaults
     - read config and apply user values
@@ -58,9 +50,9 @@ Create a file in **/etc/udev/rules.d/99-usb-sync.rules** and paste the rule into
 Create a file in **/etc/udev-usb-sync/udev-usb-sync.conf** and paste the default values.
 Create a file in **/usr/bin/udev-usb-sync** and paste the script content.
 
-Install **hdparm** package.
+Install **hdparm** and **bc** package.
 
-    sudo pacman -Syu hdparm
+    sudo pacman -Syu hdparm bc
 
 Reload udev
 
@@ -68,17 +60,10 @@ Reload udev
 
 Then plug an usb device - open in your file manager - copy a huge amount of files to the device - when the copy is done - click eject in the file manager - note how quick the device is ejected.
 
-For those preferring the package manager, I have created a [PKGBUILD][1] which will pull the **hdparm** dependency upon installation.
-
-    pamac build udev-usb-sync
-
 Another fine utility script provided by @cscs fine-tunes a number of system parameters with the option to input your own values when the script is run
 
 https://gitlab.com/cscs/maxperfwiz
 
-https://gitlab.manjaro.org/fhdk/udev-usb-sync
-
-* Cross posted - https://root.nix.dk/en/system-configuration/disable-write-cache-for-usb-devices
 * Related topic with tests -  [Slow USB transfers - #12 by linux-aarhus](https://forum.manjaro.org/t/slow-usb-transfers/146863/12)
 
 [1]: https://aur.archlinux.org/packages/udev-usb-sync
