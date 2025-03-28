@@ -29,6 +29,14 @@
 #     $2: usb bandwidth reported by device
 #
 
+VERSION='1.0'
+
+if [[ -z $1 || -z $2 ]]; then
+    echo ":: Script: udev-usb-sync version $VERSION"
+    echo ":: See <https://gitlab.manjaro.org/applications/udev-usb-sync>"
+    exit
+fi
+
 set -euo pipefail
 
 LANG=C
