@@ -17,7 +17,7 @@
 #
 #    @linux-aarhus - root.nix.dk
 #
-# configuration : /etc/usb-dev-sync/usb-dev-sync.conf
+# configuration : /etc/udev-usb-sync/udev-usb-sync.conf
 # triggered by  : /etc/udev/rules.d/99-usb-sync.rules
 #
 # contributors: @megavolt (Manjaro Forum)
