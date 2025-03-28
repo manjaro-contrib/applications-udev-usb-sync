@@ -24,7 +24,7 @@
 #
 #    @linux-aarhus - root.nix.dk
 #
-# configuration : /etc/usb-dev-sync/udev-usb-sync.conf
+# configuration : /etc/udev-usb-sync/udev-usb-sync.conf
 # trigger script: /usr/bin/udev-usb-sync
 #
 # contributors: @megavolt (Manjaro Forum)
