@@ -31,7 +31,7 @@
 #             : @linux-aarhus (Manjaro Forum)
 # inspired by : @kwg (EndeavourOS Forum)
 
-KERNEL!="sd[a-z]|sd[a-z][0-9]", GOTO="usb_limit_write_cache_end"
+KERNEL!="sd[a-z]", GOTO="usb_limit_write_cache_end"
 ENV{ID_USB_TYPE}!="disk", GOTO="usb_limit_write_cache_end"
 ACTION!="add|change", GOTO="usb_limit_write_cache_end"
 
